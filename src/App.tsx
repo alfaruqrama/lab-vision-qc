@@ -41,6 +41,7 @@ import TransfusiLayout from "@/components/layout/TransfusiLayout";
 import TransfusiDashboard from "@/pages/TransfusiDashboard";
 import TransfusiInput from "@/pages/TransfusiInput";
 import TransfusiDetail from "@/pages/TransfusiDetail";
+import { Analytics } from '@vercel/analytics/react';
 
 const queryClient = new QueryClient();
 
@@ -103,6 +104,7 @@ const App = () => (
           </ModuleConfigProvider>
         </AuthProvider>
       </ThemeProvider>
+      <Analytics />
     </TooltipProvider>
   </QueryClientProvider>
 );
