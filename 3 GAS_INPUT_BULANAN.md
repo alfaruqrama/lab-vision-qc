@@ -2,6 +2,8 @@
 
 **Tanggal update:** 7 November 2026  
 
+> **Pakai kode v3 lengkap di bawah, bukan potongan lama 9 payer.** Badge `INHEALTH PG` harus dipetakan ke indeks `3` (kolom E, `AJ INHEALTH PLUS`); indeks `0` adalah kolom B (`PT PETROKIMIA`). Script menulis 34 kolom data ke B:AI, menjaga formula total AJ, dan membaca MCU dari AF:AI.
+
 ## Kode Input Harian v3 — `VITE_GAS_INPUT_URL`
 
 ```javascript
@@ -20,6 +22,8 @@ var BULAN_NAMES = [
   'JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'
 ];
 
+// Indeks payer per blok RJ/RI/IGD (0-based): PG=B, NPG=C, BRI=D, INHEALTH PLUS=E.
+// INHEALTH PG harus 3; indeks 0 menimpa PT PETROKIMIA.
 var BADGE_TO_IDX = {
   'PG': 0, 'NPG': 1, 'BRI LIFE PG': 2, 'INHEALTH PG': 3, 'AS': 4,
   'PROKESPEN': 5, 'PROKESPEN BPJS': 6, 'BPJS': 7, 'JKK': 8, 'UMUM': 9
