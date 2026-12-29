@@ -84,8 +84,7 @@ export default function PortalNavbar() {
               </Button>
             </>
           )}
-          <div className="flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground">
-            <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-success animate-pulse-dot' : 'bg-muted-foreground/40'}`} />
+          <div className="text-[10px] font-medium text-muted-foreground">
             {connected ? 'LIVE' : 'OFFLINE'}
           </div>
           <button

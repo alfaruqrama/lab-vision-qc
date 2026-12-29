@@ -203,8 +203,7 @@ export default function PortalHome() {
             <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{mod.desc}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 mb-3">
-          <span className={`w-1.5 h-1.5 rounded-full ${mod.badge.live ? 'bg-success animate-pulse-dot' : 'bg-muted-foreground/40'}`} />
+        <div className="mb-3">
           <span className="text-[10px] font-medium text-muted-foreground">{mod.badge.label}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
