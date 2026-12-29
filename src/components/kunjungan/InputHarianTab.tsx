@@ -1742,8 +1742,13 @@ const settingsOpener = user?.role !== 'viewer' ? openAdminSettings : undefined;
       toast.error('Tidak ada GAS URL yang diset (VITE_GAS_INPUT_URL / VITE_GAS_LAPORAN_URL)');
     } else if (failCount === 0) {
       const unverified = results.filter(r => !r.verified).map(r => r.label);
-      // Hapus draft dari Supabase setelah submit sukses
-      deleteDraftMutation.mutate(tanggal);
+      let deleted = false;
+      if (confirm(`Data sudah terkirim ke sheet. Apakah Anda ingin hapus draft dari Supabase?`)) {
+        deleted = true;
+      }
+      if (deleted) {
+        deleteDraftMutation.mutate(tanggal);
+      }
       if (unverified.length > 0) {
         toast.warning(`Data terkirim tapi verifikasi gagal untuk: ${unverified.join(', ')}. Cek sheet manual.`, { duration: 8000 });
       } else {
