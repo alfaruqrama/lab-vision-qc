@@ -76,18 +76,27 @@ $$ language sql stable;
 -- 5. Implement RLS Policies
 
 -- Profiles: Admin read all, Users read own
+drop policy if exists "admin_read_profiles" on public.profiles;
 create policy "admin_read_profiles" on public.profiles for select using (get_user_role_from_token((current_setting('request.headers', true)::json->>'x-session-token')::uuid) = 'admin');
+drop policy if exists "user_read_own_profile" on public.profiles;
 create policy "user_read_own_profile" on public.profiles for select using (id = (select user_id from public.sessions where token = (current_setting('request.headers', true)::json->>'x-session-token')::uuid and expires_at > now()));
 
 -- Sessions: Allow login (insert), Users manage own
+drop policy if exists "allow_login" on public.sessions;
 create policy "allow_login" on public.sessions for insert with check (true);
+drop policy if exists "user_read_own_sessions" on public.sessions;
 create policy "user_read_own_sessions" on public.sessions for select using (user_id = (select user_id from public.sessions where token = (current_setting('request.headers', true)::json->>'x-session-token')::uuid and expires_at > now()));
+drop policy if exists "user_delete_own_sessions" on public.sessions;
 create policy "user_delete_own_sessions" on public.sessions for delete using (user_id = (select user_id from public.sessions where token = (current_setting('request.headers', true)::json->>'x-session-token')::uuid and expires_at > now()));
 
 -- QC Records: Auth read, Admin/Petugas write
+drop policy if exists "authenticated_read_qc" on public.qc_records;
 create policy "authenticated_read_qc" on public.qc_records for select using (exists (select 1 from public.sessions where token = (current_setting('request.headers', true)::json->>'x-session-token')::uuid and expires_at > now()));
+drop policy if exists "petugas_insert_qc" on public.qc_records;
 create policy "petugas_insert_qc" on public.qc_records for insert with check (get_user_role_from_token((current_setting('request.headers', true)::json->>'x-session-token')::uuid) in ('admin', 'petugas'));
 
 -- Lot Config: Auth read, Admin/Petugas write
+drop policy if exists "authenticated_read_config" on public.lot_config;
 create policy "authenticated_read_config" on public.lot_config for select using (exists (select 1 from public.sessions where token = (current_setting('request.headers', true)::json->>'x-session-token')::uuid and expires_at > now()));
+drop policy if exists "petugas_insert_config" on public.lot_config;
 create policy "petugas_insert_config" on public.lot_config for insert with check (get_user_role_from_token((current_setting('request.headers', true)::json->>'x-session-token')::uuid) in ('admin', 'petugas'));
