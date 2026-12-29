@@ -30,3 +30,6 @@
 - [ ] T3.2: Implement 'Calculate from Lab Data' utility (Optional)
 - [ ] T3.3: Implement Gross Error validation & numeric normalization
 - [ ] T3.4: Implement 'Westgard Evaluation' UI Panel
+
+## FASE 3: Lot Config, Validation & UI Panel
+- [x] T3.5: Implement **Shift Handover** module (Step 4) — pasien belum entry/sampel, follow-up rujukan, sample rujukan.

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { BarChart3, Thermometer, FlaskConical, Shield, Users, Construction, Biohazard, Wrench, Droplets, EyeOff } from 'lucide-react';
+import { BarChart3, Thermometer, FlaskConical, Shield, Users, Construction, Biohazard, Wrench, Droplets, EyeOff, ArrowRightLeft } from 'lucide-react';
 import { useQCStore } from '@/hooks/use-qc-store';
 import { useAuth } from '@/hooks/use-auth';
 import { useModuleConfig } from '@/hooks/use-module-config';
@@ -61,6 +61,17 @@ export default function PortalHome() {
         lastStatus ? (lastStatus === 'ok' ? 'Pass' : lastStatus === 'warning' ? 'Warning' : 'Fail') : 'Belum ada data',
       ],
       visible: canAccess('qc'),
+      wip: false,
+    },
+    {
+      title: 'Operan Shift',
+      desc: 'Operan shift: pasien belum entry/sampel, follow-up rujukan, sampel rujukan',
+      icon: ArrowRightLeft,
+      path: '/handover',
+      colorClass: 'bg-teal-50 text-teal-700',
+      badge: { label: 'AKTIF', live: true },
+      chips: ['Belum Entry', 'Belum Sampel', 'Follow-up Rujukan'],
+      visible: canAccess('handover'),
       wip: false,
     },
     {

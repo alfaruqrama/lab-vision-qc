@@ -27,6 +27,7 @@ interface StepFormProps {
   instrument: InstrumentType;
   level: ControlLevel;
   onBack: () => void;
+  onShiftHandover?: () => void;
 }
 
 interface LotLike {
@@ -72,7 +73,7 @@ function lotOptionLabel(lot: LotLike, hasTarget: boolean): string {
 }
 
 
-export function StepForm({ instrument, level, onBack }: StepFormProps) {
+export function StepForm({ instrument, level, onBack, onShiftHandover }: StepFormProps) {
   const navigate = useNavigate();
   const { config, addRecord, connected, records } = useQCStore();
   const { user } = useAuth();
@@ -526,6 +527,11 @@ export function StepForm({ instrument, level, onBack }: StepFormProps) {
         {saving && <Loader2 className="animate-spin" size={16} />}
         {saving ? 'Menyimpan...' : 'Simpan Data QC'}
       </Button>
+      {onShiftHandover && (
+        <Button variant="outline" onClick={onShiftHandover} className="w-full h-10 text-sm">
+          Operan Shift →
+        </Button>
+      )}
     </div>
   );
 }
