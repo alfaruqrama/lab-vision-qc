@@ -447,3 +447,14 @@ Internal use only — RS Petrokimia Gresik.
 ---
 
 *Dikembangkan untuk Unit Laboratorium RS Petrokimia Gresik.*
+
+### Shift Handover
+
+- Modul **Operan Shift** (Step 4 InputQC + halaman `/handover`), format buku operan standar lab. Tidak ada widget di halaman depan.
+- Tabel `shift_handovers` (migrasi 011) — `petugas jsonb`, `items jsonb`, fallback localStorage saat mode demo.
+- Tiga shift: Pagi 07–14, Siang 14–21, Malam 21–07 (default ikut jam WIB), satu dokumen per `(tanggal, shift)`.
+- Petugas dipilih dari dropdown user aktif, ditampilkan sebagai `profiles.username` (bukan nama depan).
+- Kategori item: `BELUM_ENTRY`, `BELUM_SAMPEL`, `FOLLOW_UP_RUJUKAN`, `SAMPEL_RUJUKAN`, `LAIN_LAIN`; per item: pasien, keterangan, target/tgl, lab rujukan (preset Biogen/Prodia/Pramita/PKM Alun-Alun/PMI/BBLK/PA), CITO, status `PENDING`/`DONE`, carry-over.
+- Alur serah-terima mengikuti referensi: `open` → modal **Serahkan Shift** (petugas penyerah min. 2 + catatan umum) → `diserahkan` (terkunci, bisa **Batalkan Penyerahan**) → shift berikutnya modal **Timbang Terima Shift** (petugas penerima, preview pending) → `diterima` + item `PENDING` otomatis diteruskan sebagai carry-over ke shift berikutnya. Migrasi `013_handover_serah_terima_ref.sql`.
+- `/handover`: kartu **Operan Saat Ini** dengan sub-blok **Menunggu Timbang Terima** di dalamnya — preview isi tiap dokumen `diserahkan` (petugas, jam serah, Catatan Shift, item per seksi buku operan) + tombol Lihat / Tinjau & Terima; kartu juga memuat shift aktif WIB (termasuk yang sudah `diterima`), petugas, Pending/Selesai/Total, hitungan per kategori, Catatan Shift, dan preview item per seksi inline, buka/edit; mode Daftar (per bulan) → Detail read-only + **Cetak** + **Salin Rekap WA** (6 bagian) + **Edit**; mode Edit langsung di Step 4 InputQC, tombol **Tarik Pending Shift Sebelumnya** saat dokumen kosong.
+- `src/lib/handover-api.ts` — CRUD, `listWaitingHandovers`, `acceptHandover`, `prevShift`/`nextShift`, `groupItemsLikeBook`, `buildWhatsAppRecap` (termasuk Catatan Shift).

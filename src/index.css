@@ -218,3 +218,21 @@
     animation: pulse-dot 2s ease-in-out infinite;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .handover-print,
+  .handover-print * {
+    visibility: visible;
+  }
+  .handover-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

@@ -113,6 +113,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       'b3-input': ['admin', 'petugas', 'developer'],
       'maintenance': ['admin', 'petugas', 'viewer', 'developer'],
       'maintenance-input': ['admin', 'petugas', 'developer'],
+      'handover': ['admin', 'petugas', 'viewer', 'developer'],
     };
 
     const allowedRoles = accessMap[feature];

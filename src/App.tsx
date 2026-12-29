@@ -41,6 +41,7 @@ import TransfusiLayout from "@/components/layout/TransfusiLayout";
 import TransfusiDashboard from "@/pages/TransfusiDashboard";
 import TransfusiInput from "@/pages/TransfusiInput";
 import TransfusiDetail from "@/pages/TransfusiDetail";
+import HandoverShift from "@/pages/HandoverShift";
 
 const queryClient = new QueryClient();
 
@@ -84,6 +85,8 @@ const App = () => (
                 <Route path="/qc/chart" element={<ProtectedRoute><AppLayout><LeveyJennings /></AppLayout></ProtectedRoute>} />
                 <Route path="/qc/report" element={<ProtectedRoute><AppLayout><MonthlyReport /></AppLayout></ProtectedRoute>} />
                 <Route path="/qc/config" element={<ProtectedRoute allowedRoles={['admin', 'petugas', 'developer']}><AppLayout><LotConfig /></AppLayout></ProtectedRoute>} />
+
+                <Route path="/handover" element={<ProtectedRoute><PortalLayout><HandoverShift /></PortalLayout></ProtectedRoute>} />
 
                 {/* Admin only routes */}
                 <Route path="/admin/users" element={<ProtectedRoute allowedRoles={['admin', 'developer']}><PortalLayout><AdminUserPanel /></PortalLayout></ProtectedRoute>} />

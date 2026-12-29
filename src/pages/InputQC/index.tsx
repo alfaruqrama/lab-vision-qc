@@ -8,14 +8,16 @@ import { InstrumentSelector } from '@/features/qc/components';
 import { StepIndicator } from './StepIndicator';
 import { StepLevel } from './StepLevel';
 import { StepForm } from './StepForm';
+import { HandoverShift } from '@/pages/HandoverShift';
 
 export default function InputQC() {
   const navigate = useNavigate();
   const { canAccess } = useAuth();
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [instrument, setInstrument] = useState<InstrumentType | null>(null);
   const [level, setLevel] = useState<ControlLevel | null>(null);
+  const [selectedInstrument, setSelectedInstrument] = useState<InstrumentType | null>(null);
 
   // Access control
   useEffect(() => {
@@ -29,14 +31,15 @@ export default function InputQC() {
 
   function handleInstrumentSelect(selected: InstrumentType) {
     setInstrument(selected);
-    if (selected === 'CA660' || selected === 'CLEVER1' || selected === 'CLEVER2') {
-      // Single-level instruments, skip step 2
+    setSelectedInstrument(selected);
+    if (selected === 'CA660' || selected === 'EASYLITE') {
+      // Single-level instruments, skip level select
       setLevel('Kontrol');
       setStep(3);
-    } else if (selected === 'EASYLITE') {
-      // EasyLite: combined NORMAL + HIGH input, skip level select
-      setLevel('NORMAL');
-      setStep(3);
+    } else if (selected === 'ONCALL1' || selected === 'ONCALL2') {
+      // On-call stores three separate controls
+      setLevel(null);
+      setStep(2);
     } else {
       setLevel(null);
       setStep(2);
@@ -52,6 +55,7 @@ export default function InputQC() {
     setStep(1);
     setInstrument(null);
     setLevel(null);
+    setSelectedInstrument(null);
   }
 
   function handleBackToLevel() {
@@ -60,11 +64,12 @@ export default function InputQC() {
     } else {
       setStep(2);
       setLevel(null);
+      setSelectedInstrument(null);
     }
   }
 
-  // Determine total steps for indicator
-  const totalSteps: 2 | 3 = (instrument === 'CA660' || instrument === 'EASYLITE' || instrument === 'CLEVER1' || instrument === 'CLEVER2') ? 2 : 3;
+  // Total steps now includes shift handover (step 4)
+  const totalSteps = 4;
 
   return (
     <div className="space-y-5">
@@ -99,7 +104,13 @@ export default function InputQC() {
           instrument={instrument}
           level={level}
           onBack={handleBackToLevel}
+          onShiftHandover={() => setStep(4)}
         />
+      )}
+
+      {/* Step 4: Shift handover */}
+      {step === 4 && selectedInstrument !== null && level !== null && (
+        <HandoverShift instrument={instrument} level={level} />
       )}
     </div>
   );
