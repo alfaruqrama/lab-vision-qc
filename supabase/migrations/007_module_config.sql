@@ -1,6 +1,6 @@
 -- Module Config — dev-controlled overrides untuk PortalHome module cards.
 -- key = module path (e.g. '/qc', '/maintenance'). Field null artinya "pakai default".
-create table module_config (
+create table if not exists module_config (
   key text primary key,
   wip boolean,
   hidden boolean,

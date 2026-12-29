@@ -1,6 +1,6 @@
 -- Input Drafts — simpan draft input harian ke Supabase untuk shift handoff
 -- Shift siang (12:00) & malam (00:00) bisa share progress via tabel ini
-create table input_drafts (
+create table if not exists input_drafts (
   id text primary key,                  -- 'draft-{tanggal}' (deterministic)
   tanggal text not null,                -- ISO date YYYY-MM-DD
   kunjungan jsonb not null default '[]',
@@ -10,4 +10,4 @@ create table input_drafts (
   updated_at timestamptz not null default now()
 );
 
-create unique index idx_input_drafts_tanggal on input_drafts(tanggal);
+create unique index if not exists idx_input_drafts_tanggal on input_drafts(tanggal);
