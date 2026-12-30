@@ -122,10 +122,11 @@ export async function fetchStaffUsernames(): Promise<string[]> {
   const auth = getStoredAuth();
   if (!auth) return [];
   const client = createSupabaseClient(auth.token);
-  const { data, error } = await client.from('profiles').select('username').eq('is_active', true).order('username');
+  // RLS profiles hanya izinkan admin / baris sendiri, jadi pakai RPC security definer.
+  const { data, error } = await client.rpc('list_active_usernames');
   if (error) throw new Error(error.message);
-  const names = ((data || []) as { username?: string | null }[])
-    .map((r) => (r.username ?? '').trim())
+  const names = ((data || []) as ({ username?: string | null } | string)[])
+    .map((r) => (typeof r === 'string' ? r : r.username ?? '').trim())
     .filter(Boolean);
   return [...new Set(names)].sort();
 }
