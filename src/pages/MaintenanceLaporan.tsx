@@ -89,7 +89,7 @@ export default function MaintenanceLaporan() {
   const monthOptions = useMemo(() => getMonthOptions(), []);
 
   const [selectedAlat, setSelectedAlat] = useState<MaintenanceAlat>('BC6800');
-  const [selectedMonth, setSelectedMonth] = useState(monthOptions[0]?.value || '2026-06');
+  const [selectedMonth, setSelectedMonth] = useState(monthOptions[0]?.value || '');
 
   // TTD fields
   const picDefault = user?.nama || user?.username || '';

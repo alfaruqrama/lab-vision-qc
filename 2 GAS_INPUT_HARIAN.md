@@ -1,4 +1,4 @@
-# Google Apps Script - Input → Sheet LAPORAN KUNJUNGAN HARIAN 2026 (OPTIMIZED)
+# Google Apps Script - Input → Sheet LAPORAN KUNJUNGAN HARIAN 2027 (OPTIMIZED)
 
 **Tanggal update:** 7 November 2026  
 
@@ -34,7 +34,7 @@ GAS timeout 30 detik → script mati di tengah → frontend retry → eksekusi g
 
 ```javascript
 // ============================================
-// INPUT HARIAN → SHEET LAPORAN KUNJUNGAN HARIAN 2026 (OPTIMIZED v2)
+// INPUT HARIAN → SHEET LAPORAN KUNJUNGAN HARIAN 2027 (OPTIMIZED v2)
 // Portal Lab RS Petrokimia Gresik
 // Update: 7 November 2026 — dokumentasi dikonsolidasikan, kode tetap
 // Fix: batch read/write untuk writeLaporanData & writeMcuData
