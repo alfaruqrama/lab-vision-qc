@@ -1,4 +1,4 @@
-# Google Apps Script — Input Harian → Sheet KUNJUNGAN 2026 (v3)
+# Google Apps Script — Input Harian → Sheet KUNJUNGAN 2027 (v3)
 
 **Tanggal update:** 7 November 2026  
 
@@ -8,14 +8,15 @@
 
 ```javascript
 // ============================================
-// INPUT HARIAN → SHEET KUNJUNGAN 2026 (v3)
+// INPUT HARIAN → SHEET KUNJUNGAN 2027 (v3)
 // Portal Lab RS Petrokimia Gresik
 // Update: 7 November 2026 — sinkronisasi 10 payer, data B-AI, total AJ, kumulatif MCU
 // ============================================
 
-var SHEET_KUNJUNGAN = 'KUNJUNGAN 2026';
-var SHEET_OMSET_HARIAN = 'OMSET HARIAN 2026';
-var SHEET_OMZET_MCU = 'OMZET MCU 2026';
+var SPREADSHEET_ID = 'GANTI_DENGAN_SPREADSHEET_ID';
+var SHEET_KUNJUNGAN = 'KUNJUNGAN 2027';
+var SHEET_OMSET_HARIAN = 'OMSET HARIAN 2027';
+var SHEET_OMZET_MCU = 'OMZET MCU 2027';
 
 var BULAN_NAMES = [
   'JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI',
@@ -67,7 +68,7 @@ function doGet(e) {
   if (action === 'getKumulatif') {
     return handleGetKumulatif(e.parameter);
   }
-  // 🆕 v3: Kumulatif MCU dari sheet OMZET MCU 2026
+  // 🆕 v3: Kumulatif MCU dari sheet OMZET MCU 2027
   if (action === 'getKumulatifMCU') {
     return handleGetKumulatifMCU(e);
   }
@@ -81,7 +82,7 @@ function handleCheckDay(params) {
   var parsed = parseTanggal(tanggal);
   if (!parsed) return jsonResponse({ error: 'Invalid tanggal: ' + tanggal });
 
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_KUNJUNGAN);
+  var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_KUNJUNGAN);
   if (!sheet) return jsonResponse({ error: 'Sheet "' + SHEET_KUNJUNGAN + '" tidak ditemukan' });
 
   var headerRow = findMonthHeaderRow(sheet, parsed.monthIdx);
@@ -116,7 +117,7 @@ function handleGetTarget(params) {
   var parsed = parseTanggal(tanggal);
   if (!parsed) return jsonResponse({ error: 'Invalid tanggal: ' + tanggal });
 
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_OMSET_HARIAN);
+  var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_OMSET_HARIAN);
   if (!sheet) return jsonResponse({ error: 'Sheet "' + SHEET_OMSET_HARIAN + '" tidak ditemukan' });
 
   var bulanName = BULAN_NAMES[parsed.monthIdx];
@@ -126,7 +127,7 @@ function handleGetTarget(params) {
   var monthHeaderRow = -1;
   for (var i = 0; i < colA.length; i++) {
     var val = colA[i][0].trim().toUpperCase();
-    if (val.indexOf(bulanName) >= 0 && val.indexOf('2026') >= 0) { monthHeaderRow = i + 1; break; }
+    if (val.indexOf(bulanName) >= 0 && val.indexOf('2027') >= 0) { monthHeaderRow = i + 1; break; }
   }
   if (monthHeaderRow < 0) return jsonResponse({ error: 'Bulan ' + bulanName + ' tidak ditemukan' });
 
@@ -168,7 +169,7 @@ function handleGetKumulatif(params) {
   var parsed = parseTanggal(tanggal);
   if (!parsed) return jsonResponse({ error: 'Invalid tanggal: ' + tanggal });
 
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_OMSET_HARIAN);
+  var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_OMSET_HARIAN);
   if (!sheet) return jsonResponse({ error: 'Sheet "' + SHEET_OMSET_HARIAN + '" tidak ditemukan' });
 
   var bulanName = BULAN_NAMES[parsed.monthIdx];
@@ -178,7 +179,7 @@ function handleGetKumulatif(params) {
   var monthHeaderRow = -1;
   for (var i = 0; i < colA.length; i++) {
     var val = colA[i][0].trim().toUpperCase();
-    if (val.indexOf(bulanName) >= 0 && val.indexOf('2026') >= 0) { monthHeaderRow = i + 1; break; }
+    if (val.indexOf(bulanName) >= 0 && val.indexOf('2027') >= 0) { monthHeaderRow = i + 1; break; }
   }
   if (monthHeaderRow < 0) return jsonResponse({ error: 'Bulan ' + bulanName + ' tidak ditemukan' });
 
@@ -211,7 +212,7 @@ function handleGetKumulatif(params) {
 }
 
 // ─── 🆕 Get Kumulatif MCU (v3) ───
-// Baca sheet OMZET MCU 2026 untuk omzet MCU + sheet KUNJUNGAN 2026 untuk kunjungan MCU
+// Baca sheet OMZET MCU 2027 untuk omzet MCU + sheet KUNJUNGAN 2027 untuk kunjungan MCU
 
 function handleGetKumulatifMCU(e) {
   var p = (e && e.parameter) ? e.parameter : {};
@@ -219,12 +220,12 @@ function handleGetKumulatifMCU(e) {
   var parsed = parseTanggal(tanggal);
   if (!parsed) return jsonResponse({ error: 'Invalid tanggal: ' + tanggal });
 
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var bulanName = BULAN_NAMES[parsed.monthIdx];
   var kumOmzetMCU = 0, kumKunjMCU = 0;
   var debugOmzet = []; // 🐛
 
-  // 1. Omzet MCU dari sheet OMZET MCU 2026
+  // 1. Omzet MCU dari sheet OMZET MCU 2027
   // Layout: kolom A = tanggal (1-31), kolom B-M = JANUARI-DESEMBER
   // Data mulai baris 3 (tgl 1)
   var sheetMCU = ss.getSheetByName(SHEET_OMZET_MCU);
@@ -240,7 +241,7 @@ function handleGetKumulatifMCU(e) {
     }
   }
 
-  // 2. Kunjungan MCU dari sheet KUNJUNGAN 2026
+  // 2. Kunjungan MCU dari sheet KUNJUNGAN 2027
   // Kolom AF-AI (index 32-35) = MCU untuk 4 payer (PG, NPG, AS, UMUM)
   var sheetKunj = ss.getSheetByName(SHEET_KUNJUNGAN);
   if (sheetKunj && parsed.dayNum > 1) {
@@ -282,7 +283,7 @@ function handleInputHarian(body) {
   var dayNum = parsed.dayNum;
   var monthIdx = parsed.monthIdx;
 
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_KUNJUNGAN);
+  var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_KUNJUNGAN);
   if (!sheet) return jsonResponse({ error: 'Sheet "' + SHEET_KUNJUNGAN + '" tidak ditemukan' });
 
   var headerRow = findMonthHeaderRow(sheet, monthIdx);
@@ -429,7 +430,7 @@ function jsonResponse(obj) {
 ### ✅ Yang baru (v3):
 | Action | Sheet | Return |
 |--------|-------|--------|
-| `getKumulatifMCU` | OMZET MCU 2026 + KUNJUNGAN 2026 | `{ kumOmzetMCU, kumKunjMCU, tglAkhir }` |
+| `getKumulatifMCU` | OMZET MCU 2027 + KUNJUNGAN 2027 | `{ kumOmzetMCU, kumKunjMCU, tglAkhir }` |
 
 ---
 

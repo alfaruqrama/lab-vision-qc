@@ -137,8 +137,8 @@ npm run dev
 | `VITE_SUPABASE_URL` | Ya | URL project Supabase |
 | `VITE_SUPABASE_ANON_KEY` | Ya | Anon/public key Supabase |
 | `VITE_GAS_KUNJUNGAN_URL` | Untuk Kunjungan | Endpoint dashboard GAS (`getSummary`) |
-| `VITE_GAS_INPUT_URL` | Untuk Input Harian | Endpoint GAS penulis sheet `KUNJUNGAN 2026` (`inputHarian`) |
-| `VITE_GAS_LAPORAN_URL` | Untuk Laporan Harian | Endpoint GAS penulis `LAPORAN KUNJUNGAN HARIAN 2026` (`inputLaporan`) |
+| `VITE_GAS_INPUT_URL` | Untuk Input Harian | Endpoint GAS penulis sheet `KUNJUNGAN 2027` (`inputHarian`) |
+| `VITE_GAS_LAPORAN_URL` | Untuk Laporan Harian | Endpoint GAS penulis `LAPORAN KUNJUNGAN HARIAN 2027` (`inputLaporan`) |
 | `VITE_GAS_B3_URL` | Untuk B3 | Endpoint GAS modul B3 |
 | `VITE_EDGE_FUNCTION_URL` | Tidak | Override URL Edge Function; default `.../functions/v1/extract-qc` dan `.../functions/v1/upload-transfusi`. Karena dipakai bersama, arahkan ke local stack hanya saat menguji satu function |
 | `VITE_DISABLE_AUTH_BYPASS` | Tidak | `true` = matikan auto-login admin di mode dev |

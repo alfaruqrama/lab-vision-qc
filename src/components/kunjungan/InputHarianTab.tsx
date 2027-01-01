@@ -910,7 +910,7 @@ function exportToExcel(tanggal: string, kunjungan: KunjunganInputRow[], mcu: Mcu
 
   const ws4 = XLSX.utils.aoa_to_sheet(kunjAoa);
   ws4['!cols'] = [{ wch:12 }, ...Array(37).fill({ wch:8 })];
-  XLSX.utils.book_append_sheet(wb, ws4, 'KUNJUNGAN 2026');
+  XLSX.utils.book_append_sheet(wb, ws4, `KUNJUNGAN ${tanggal.slice(0, 4)}`);
 
   XLSX.writeFile(wb, `Lap_${tanggal}.xlsx`);
 }
@@ -1690,7 +1690,9 @@ const settingsOpener = user?.role !== 'viewer' ? openAdminSettings : undefined;
 
     const results: { label: string; ok: boolean; error?: string; verified?: boolean }[] = [];
 
-    // Submit ke KUNJUNGAN 2026
+    const kunjLabel = `KUNJUNGAN ${tanggal.slice(0, 4)}`;
+
+    // Submit ke KUNJUNGAN
     if (GS_URL) {
       const { ok, data, error } = await fetchWithRetry(GS_URL, {
         action: 'inputHarian', tanggal, kunjungan: activeKunjungan, mcu: activeMcu,
@@ -1704,9 +1706,9 @@ const settingsOpener = user?.role !== 'viewer' ? openAdminSettings : undefined;
           const checkData = await checkRes.json();
           verified = checkData.status === 'ok' && checkData.hasData;
         } catch { /* verifikasi gagal bukan berarti submit gagal */ }
-        results.push({ label: 'KUNJUNGAN 2026', ok: true, verified });
+        results.push({ label: kunjLabel, ok: true, verified });
       } else {
-        results.push({ label: 'KUNJUNGAN 2026', ok: false, error });
+        results.push({ label: kunjLabel, ok: false, error });
       }
     }
 
@@ -1898,7 +1900,7 @@ const settingsOpener = user?.role !== 'viewer' ? openAdminSettings : undefined;
 
               {/* Status cek sheet — 2 notifikasi terpisah */}
               {[
-                { label: 'KUNJUNGAN 2026', status: kunjCheckStatus, data: kunjCheckData },
+                { label: `KUNJUNGAN ${tanggal.slice(0, 4)}`, status: kunjCheckStatus, data: kunjCheckData },
                 { label: 'LAPORAN HARIAN', status: lapCheckStatus, data: lapCheckData },
               ].map(({ label, status, data }) => (
                 <div key={label}>

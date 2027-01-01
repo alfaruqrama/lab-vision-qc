@@ -1,4 +1,4 @@
-# Google Apps Script — Dashboard Lab 2026
+# Google Apps Script — Dashboard Lab 2027
 
 **Tanggal update:** 7 November 2026  
 **Endpoint:** `VITE_GAS_KUNJUNGAN_URL`  
@@ -6,15 +6,17 @@
 
 ```javascript
 /**
- * APPS SCRIPT — Dashboard Lab RS 2026
+ * APPS SCRIPT — Dashboard Lab RS 2027
  * Versi: AUTO BULAN — URL tidak perlu diganti setiap bulan
  * Update: 7 November 2026 — sinkronisasi kolom payer baru.
  */
 
+const SPREADSHEET_ID = 'GANTI_DENGAN_SPREADSHEET_ID';
+
 const SH = {
-  OMZET: 'OMZET 2026',
-  KUNJUNGAN: 'KUNJUNGAN 2026',
-  MCU: 'OMZET MCU 2026',
+  OMZET: 'OMZET 2027',
+  KUNJUNGAN: 'KUNJUNGAN 2027',
+  MCU: 'OMZET MCU 2027',
 };
 
 const MONTH_NUM = {
@@ -88,7 +90,7 @@ function doGet(e) {
 }
 
 function getSummary() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const bulanAktif = deteksiBuilanAktif(ss);
   const bulanList = deteksiBulanTersedia(ss);
   const allOmzet = {}, allKunjungan = {}, allMcu = {};
@@ -225,9 +227,9 @@ function parseMcu(ss, bulan) {
 }
 
 function getKumulatif() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName('OMSET HARIAN 2026');
-  if (!sheet) return { error: 'Sheet OMSET HARIAN 2026 tidak ditemukan' };
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('OMSET HARIAN 2027');
+  if (!sheet) return { error: 'Sheet OMSET HARIAN 2027 tidak ditemukan' };
   const vals = sheet.getDataRange().getValues();
   const bulan = deteksiBuilanAktif(ss);
   const BMAP = {
@@ -242,7 +244,7 @@ function getKumulatif() {
     const v = String(vals[i][0] || '').trim().toUpperCase();
     if (v.startsWith(cari)) { blockStart = i + 2; break; }
   }
-  if (blockStart < 0) return { error: 'Bulan ' + bulan + ' tidak ditemukan di OMSET HARIAN 2026' };
+  if (blockStart < 0) return { error: 'Bulan ' + bulan + ' tidak ditemukan di OMSET HARIAN 2027' };
 
   let kumOmzet = 0, kumKunj = 0, tglAkhir = 0;
   let targetOmzetHarian = 0, targetKunjHarian = 0;
@@ -282,7 +284,7 @@ function getKumulatif() {
 }
 
 function testRun() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const bulan = deteksiBuilanAktif(ss);
   Logger.log('Bulan aktif: ' + bulan);
   Logger.log('Semua bulan: ' + deteksiBulanTersedia(ss).join(', '));
@@ -299,10 +301,10 @@ function testKumulatif() {
 
 ## Perubahan kolom
 
-- `OMZET 2026`: payer B:K, total L (`r[11]`), target M (`r[12]`), capaian N (`r[13]`).
-- `KUNJUNGAN 2026`: RJ B:K, RI L:U, IGD V:AE, MCU AF:AI, total AJ (`r[35]`), target AK (`r[36]`), capaian AL (`r[37]`).
+- `OMZET 2027`: payer B:K, total L (`r[11]`), target M (`r[12]`), capaian N (`r[13]`).
+- `KUNJUNGAN 2027`: RJ B:K, RI L:U, IGD V:AE, MCU AF:AI, total AJ (`r[35]`), target AK (`r[36]`), capaian AL (`r[37]`).
 - `MAPPING PENJAMIN` tidak dipakai; nama/badge tetap mengikuti mapping aplikasi web.
 
 ## Deploy
 
-Paste kode ini ke project Apps Script yang melayani `VITE_GAS_KUNJUNGAN_URL`, lalu deploy versi baru pada deployment yang sama. Verifikasi `getSummary` berisi `bri` dan `inhealth`, dan cocokkan nilai dengan kolom D/E pada `OMZET 2026`.
+Paste kode ini ke project Apps Script yang melayani `VITE_GAS_KUNJUNGAN_URL`, lalu deploy versi baru pada deployment yang sama. Verifikasi `getSummary` berisi `bri` dan `inhealth`, dan cocokkan nilai dengan kolom D/E pada `OMZET 2027`.
